@@ -7,6 +7,7 @@
 
 ## 🔥 News
 
+- **[2026.12]** Released [the corrected AEGIS data splits](https://huggingface.co/datasets/Fancylalala/AEGIS/tree/split-fix-v1).
 - **[2026.01]** Our paper has been accepted by **ICLR 2026**! 🎉
 
 ## 🎯 Overview
@@ -151,15 +152,18 @@ AEGIS supports 14 failure modes based on the MAST taxonomy:
 
 ## 📊 Evaluation
 
-Run evaluations using the provided scripts:
+Use the [`split-fix-v1` dataset](https://huggingface.co/datasets/Fancylalala/AEGIS/tree/split-fix-v1) for new experiments. It contains 6,755 training records, 1,679 validation records, and 600 test records. The bundled `evaluation/data/aegis.jsonl` matches the Hugging Face test file byte for byte. For runs that used the earlier GitHub benchmark file, use [the historical GitHub revision](https://github.com/kfq20/AEGIS/tree/18fecc5641235a67299cd832632839c9c80244d6).
+
+For models trained or tuned on the August 2026 Hugging Face split, use the [477-record reevaluation subset](https://huggingface.co/datasets/Fancylalala/AEGIS/blob/split-fix-v1/historical-reeval/test.jsonl) for every method in the comparison. The [audit report](https://huggingface.co/datasets/Fancylalala/AEGIS/blob/split-fix-v1/historical-reeval/audit.json) contains the matching rules, excluded IDs, and checksums.
+
+For an API-backed evaluation, set `GOOGLE_API_KEY` and run the following commands with your model ID.
 
 ```bash
-# Evaluate on AEGIS-Bench
-python evaluation/evaluate.py --dataset aegis_bench --model your_model
-
-# Evaluate on Who&When benchmark
-python evaluation/evaluate.py --dataset whowhen --model your_model
+python evaluation/api_model.py --input evaluation/data/aegis.jsonl --output aegis_results.jsonl --model your_model
+python evaluation/evaluate.py --file_path aegis_results.jsonl
 ```
+
+Use `evaluation/data/whowhen.jsonl` as the input to evaluate on Who&When.
 
 ## 🔧 Configuration
 
